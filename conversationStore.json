@@ -1,3 +1,18 @@
 {
-  "conversations": {}
+  "conversations": {
+    "994847e9-c4f7-43aa-9c0f-64c998cc362f": {
+      "conversationId": "994847e9-c4f7-43aa-9c0f-64c998cc362f",
+      "timestamp": "2026-04-08T15:08:23.532Z",
+      "messages": [
+        {
+          "role": "user",
+          "content": "How do I prepare for interviews?"
+        },
+        {
+          "role": "assistant",
+          "content": "🙂 Here is a practical demo answer ||| tighten the top line of your resume, use measurable results, and tailor it to the role"
+        }
+      ]
+    }
+  }
 }
