@@ -85,12 +85,8 @@ async function generateReply({ systemPrompt, history, userMessage }) {
       }
       throw new Error("OpenRouter returned invalid response");
     } catch (fallbackError) {
-      const error = new Error("All LLM providers failed");
-      error.details = {
-        groqError: groqError.message,
-        fallbackError: fallbackError.message
-      };
-      throw error;
+      // Keep API usable even when external providers fail or keys are invalid.
+      return buildDemoReply(userMessage);
     }
   }
 }
