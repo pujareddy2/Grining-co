@@ -23,11 +23,15 @@ It supports:
 
 1. Install dependencies:
 
+```bash
 npm install
+```
 
 2. Copy environment template and set keys:
 
+```powershell
 copy .env.example .env
+```
 
 3. Fill values in .env:
 
@@ -36,13 +40,40 @@ copy .env.example .env
 - PORT (default 3000)
 - MEMORY_LIMIT (default 10)
 
+If you leave both API keys empty, the server will still run in local demo mode and return a sample chatbot reply so you can test the flow end-to-end.
+
 ## Run
 
+Start the server with:
+
+```bash
 node server.js
+```
+
+When the server starts, you should see:
+
+```text
+Career Personality Chatbot API is running on port 3000
+```
 
 Server default URL:
 
 http://localhost:3000
+
+If you change the port in .env, use that port instead.
+
+## See The Output
+
+The API returns JSON from the single endpoint. You can see the output in either Postman or curl.
+
+### Example Response
+
+```json
+{
+  "reply": "🙂 Great question ||| here is a strong interview answer strategy",
+  "conversationId": "c7a6d2b0-5b45-4f26-a2b4-8d5d6c8a1d77"
+}
+```
 
 ## API Contract
 
@@ -72,11 +103,23 @@ POST /chat
    Content-Type: application/json
 4. Body (raw JSON):
 
+```json
 {
   "message": "Can you help me prepare for an interview?"
 }
+```
 
 Use the returned conversationId in the next request to continue context.
+
+### curl Example
+
+```bash
+curl -X POST http://localhost:3000/chat \
+  -H "Content-Type: application/json" \
+  -d "{\"message\":\"Help me improve my resume\"}"
+```
+
+The response will appear directly in the terminal as JSON.
 
 ## Personality Prompt Structure
 

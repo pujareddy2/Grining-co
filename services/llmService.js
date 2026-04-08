@@ -1,6 +1,17 @@
 ﻿const axios = require("axios");
 const config = require("../config/config");
 
+function buildDemoReply(userMessage) {
+  const text = String(userMessage || "").toLowerCase();
+  const careerTopic = /resume|cv|interview|career|salary|negotiation|networking|job|linkedin|hiring|recruiter/.test(text);
+
+  if (careerTopic) {
+    return "🙂 Here is a practical demo answer ||| tighten the top line of your resume, use measurable results, and tailor it to the role";
+  }
+
+  return "🙂 I am confused by this request ||| is it perhaps a career document wearing a disguise";
+}
+
 async function requestGroq(messages) {
   if (!config.groqApiKey) {
     throw new Error("Missing GROQ_API_KEY");
@@ -50,6 +61,10 @@ async function requestOpenRouter(messages) {
 }
 
 async function generateReply({ systemPrompt, history, userMessage }) {
+  if (!config.groqApiKey && !config.openRouterApiKey) {
+    return buildDemoReply(userMessage);
+  }
+
   const messages = [
     { role: "system", content: systemPrompt },
     ...history,
